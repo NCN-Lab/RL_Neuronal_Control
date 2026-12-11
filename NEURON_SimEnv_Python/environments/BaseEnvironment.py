@@ -126,8 +126,8 @@ class BaseEnvironment:
         self._setup_connectivity()
         
         # Generate spontaneous activity        
-        self._generate_noise(self.excCells, self.NOISE_SEED)
-        # self._generate_noise(range(self.nCells), self.NOISE_SEED)
+        # self._generate_noise(self.excCells, self.NOISE_SEED)
+        self._generate_noise(range(self.nCells), self.NOISE_SEED)
         
         # Insert electrodes
         random.seed(self.CELL_PLACE_SEED)

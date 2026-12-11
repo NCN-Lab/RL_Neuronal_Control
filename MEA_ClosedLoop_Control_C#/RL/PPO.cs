@@ -241,13 +241,19 @@ namespace RL
             //Console.WriteLine("Done:");
             //Console.WriteLine(string.Join(", ", done.data<Int64>().ToArray().Select(x => x.ToString("F4"))));
             Tensor targets;
-            Tensor Vcurr;
+            // Tensor Vcurr;
+            Tensor Qcurr;
 
             using (var noGrad = torch.no_grad())
             {
                 var allQ = critic.forward(states);
-                var probsCurr = actor.forward(states); 
-                Vcurr = (allQ * probsCurr).sum(1);
+
+                // Policy-weighted advantage formulation
+                // var probsCurr = actor.forward(states); 
+                // Vcurr = (allQ * probsCurr).sum(1);
+
+                // Action-specific residual formulation
+                Qcurr = allQ.index(torch.arange(allQ.shape[0], dtype: torch.int64), actions);
 
                 if (gamma > 0)
                 {
@@ -263,7 +269,8 @@ namespace RL
                 }
             }
 
-            var advantages = targets - Vcurr;
+            // var advantages = targets - Vcurr;
+            var advantages = targets - Qcurr;
             advantages = (advantages - advantages.mean()) / (advantages.std(unbiased: false) + 1e-8);
 
 

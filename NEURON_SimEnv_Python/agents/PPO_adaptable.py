@@ -166,8 +166,13 @@ class PPO:
         
         with torch.no_grad():
             all_Q       = self.critic(states_tensor)
-            probs_curr  = self.actor(states_tensor)
-            V_curr      = torch.sum(all_Q * probs_curr, dim=1)
+            
+            # Policy-weighted advantage formulation
+            # probs_curr  = self.actor(states_tensor)
+            # V_curr      = torch.sum(all_Q * probs_curr, dim=1)
+
+            # Action-specific residual formulation
+            Q_curr      = all_Q[range(len(actions_tensor)), actions_tensor]
         
             if self.gamma > 0:
                 all_Q_next  = self.critic(next_states_tensor)        
@@ -177,7 +182,8 @@ class PPO:
             else:
                 targets = rewards_tensor  
             
-        advantages = targets - V_curr
+        # advantages = targets - V_curr
+        advantages = targets - Q_curr
         advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
 
         # Actor update
