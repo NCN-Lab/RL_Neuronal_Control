@@ -9,7 +9,7 @@ This repository contains the code supporting the manuscript:
 > (*) Correspondence to: eduardoc@i3s.up.pt, pauloaguiar@i3s.up.pt
 > 
 > **Preprint:** https://doi.org/10.64898/2026.07.13.738298  
-> **Raw Data (Zenodo):** [https://doi.org/10.5281/zenodo.21891175](https://doi.org/10.5281/zenodo.21891175)
+> **Raw Data (Zenodo):** [https://doi.org/10.5281/zenodo.25192052](https://doi.org/10.5281/zenodo.25192052)
 
 ---
 ## Highlights: Video Demonstration & Runnable Examples
